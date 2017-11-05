@@ -1,5 +1,3 @@
-# API
-
 MiningCore exposes a simple REST API at http://localhost:4000. The primary purpose of the API is to power custom web-frontends for the pool.
 
 
