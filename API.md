@@ -57,7 +57,6 @@ Example Response:
       "jobRebroadcastTimeout": 55,
       "blockRefreshInterval": 1000,
       "poolFeePercent": 0.0,
-      "donationsPercent": 0.0,
       "poolStats": {
         "connectedMiners": 0,
         "poolHashRate": 0.0
