@@ -170,7 +170,7 @@ Example Response:
 <a id="api-pool-payments"></a>
 ### /api/pool/&lt;poolid&gt;/payments
 
-Returns information about payments issued by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters
+Returns information about payments issued by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
 
 http://localhost:4000/api/pool/xmr1/payments?page=2&pageSize=3
 
