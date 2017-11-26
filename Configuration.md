@@ -16,6 +16,8 @@ Example configuration:
   },
   "banning": {
     "manager": "integrated" // "integrated" or "iptables" (linux only)
+    "banOnJunkReceive": true,
+    "banOnInvalidShares": false
   },
   "notifications": {
     "enabled": true,
@@ -93,7 +95,7 @@ Example configuration:
     // to reduce system/network load. Also useful to fight against flooding attacks. If running
     // behind something like HAProxy be sure to enable 'tcpProxyProtocol', otherwise you'll end up
     // banning your own IP address (and therefore all workers).
-    "banning": {
+    "shareBasedBanning": {
       "enabled": true,
       "time": 600, // How many seconds to ban worker for
       "invalidPercent": 50, // What percent of invalid shares triggers ban
