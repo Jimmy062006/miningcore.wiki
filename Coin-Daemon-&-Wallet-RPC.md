@@ -10,8 +10,8 @@ Just a reminder: use **STRONG** password.
 * [Monero (XMR)](#monero)
 * [Ethereum (ETH)](#ethereum)
 * [Ethereum Classic (ETC)](#ethereum-classic)
-* [Expanse](#expanse)
-* [Dash] (#dash)
+* [Expanse (EXP)](#expanse)
+* [Dash (DASH)](#dash)
 
 
 <a id="bitcoin"></a>
@@ -20,6 +20,7 @@ Just a reminder: use **STRONG** password.
 ```console
 $ bitcoind -server -datadir=<data-folder-path> -rpcuser=<username> -rpcpassword=<password> -port=9999 -rpcport=9998 -rpcbind=0.0.0.0
 ```
+
 
 <a id="monero"></a>
 ### Monero
@@ -31,12 +32,29 @@ $ monerod --data-dir <data-folder-path> --log-file /dev/null --non-interactive -
 ```
 
 ```console
-$ monero-wallet-rpc --daemon-address 127.0.0.1:18081 --wallet-file=<wallet-file-path> --rpc-bind-port 18082 --rpc-bind-ip 127.0.0.1 --rpc-login <username>:<password>
+$ monero-wallet-rpc --daemon-address 127.0.0.1:18081 --wallet-file=<wallet-file-path> --rpc-bind-port 18082 --rpc-bind-ip 127.0.0.1 --rpc-login <username>:<password> --log-level 1
 ```
+
 
 <a id="ethereum"></a>
 ### Ethereum
 
 ```console
-$ parity --chain mainnet --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging "info" --ws-port 18545 --ws-interface all
+$ parity --chain mainnet --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging info --ws-port 18545 --ws-interface all
+```
+
+
+<a id="ethereum-classic"></a>
+### Ethereum Classic
+
+```console
+$ parity --chain classic --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging info --ws-port 18545 --ws-interface all
+```
+
+
+<a id="expanse"></a>
+### Expanse
+
+```console
+$ parity --chain expanse --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging info --ws-port 18545 --ws-interface all
 ```
