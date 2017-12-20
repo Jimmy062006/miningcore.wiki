@@ -1,4 +1,4 @@
-MiningCore requires the coin daemons (and wallet RPC for some coins) to be accessible when MiningCore runs. Replace with your info within `<>` brackets. Be aware that this page might be outdated.
+MiningCore requires the coin daemons (and wallet RPC for some coins) to be accessible when MiningCore runs. Replace with your info within `<>` brackets. Be aware that this page is not complete and might be outdated.
 
 Just a reminder: use **STRONG** password.
 
@@ -18,7 +18,7 @@ Just a reminder: use **STRONG** password.
 ### Bitcoin
 
 ```console
-$ bitcoind -server -datadir=<data-folder-path> -rpcuser=<username> -rpcpassword=<password> -port=9999 -rpcport=9998 -rpcbind=0.0.0.0
+$ bitcoind -server -datadir=<data-folder-path> -rpcuser=<username> -rpcpassword=<password> -port=8333 -rpcport=8332 -rpcbind=0.0.0.0
 ```
 
 
@@ -40,21 +40,23 @@ $ monero-wallet-rpc --daemon-address 127.0.0.1:18081 --wallet-file=<wallet-file-
 ### Ethereum
 
 ```console
-$ parity --chain mainnet --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging info --ws-port 18545 --ws-interface all
+$ parity --chain mainnet --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8545 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8546 --ws-interface all
 ```
-
+If you are not running `parity` in a container, replace `--no-ipc` for `--ipc-path "/data/ethd1.ipc"` in above command.
 
 <a id="ethereum-classic"></a>
 ### Ethereum Classic
 
 ```console
-$ parity --chain classic --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging info --ws-port 18545 --ws-interface all
+$ parity --chain classic --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8645 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8646 --ws-interface all
 ```
+If you are not running `parity` in a container, replace `--no-ipc` for `--ipc-path "/data/etcd1.ipc"` in above command.
 
 
 <a id="expanse"></a>
 ### Expanse
 
 ```console
-$ parity --chain expanse --base-path <data-folder-path> --mode active --no-ui --no-dapps --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --ipc-path "/data/ethd1/geth.ipc" --author your-wallet-address --cache-size 512 --logging info --ws-port 18545 --ws-interface all
+$ parity --chain expanse --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8745 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8746 --ws-interface all
 ```
+If you are not running `parity` in a container, replace `--no-ipc` for `--ipc-path "/data/expd1.ipc"` in above command.
