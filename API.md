@@ -111,39 +111,25 @@ Example Response:
 <a id="api-pool-miner-stats"></a>
 ### /api/pool/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats
 
-Provides current stats about a miner on a specific pool
+Provides current stats about a miner on a specific pool. <code>performance</code> is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
 
 Example Response:
 
 ```javascript
 {
   "result": {
-    "pendingShares": 19620248,
-    "pendingBalance": 0,
-    "totalPaid": 10.063098616616,
-    "lastPayment": "2017-12-31T04:30:18.466801",
-    "lastPaymentLink": "https://chainz.cryptoid.info/dash/tx.dws?5687227bc00a50e3cf057f2e943d8d50d719f1066dc0a156d8833a948cefbce8.htm",
-    "performanceStats": [
-      {
-        "worker": "wd2070",
-        "hashrate": 20419772562,
-        "sharesPerSecond": 0.06916666666666667,
-        "created": "2017-12-31T11:35:02.529165"
-      },
-      {
-        "worker": "wd2069",
-        "hashrate": 19711331567,
-        "sharesPerSecond": 0.06833333333333333,
-        "created": "2017-12-31T11:35:02.529165"
-      },
-      ...
-      {
-        "worker": "wd2001",
-        "hashrate": 18632074607,
-        "sharesPerSecond": 0.07833333333333334,
-        "created": "2017-12-31T11:35:02.529165"
+    "pendingShares": 16000,
+    "pendingBalance": 1.23,
+    "totalPaid": 0,
+    "lastPayment": null,
+    "lastPaymentLink": null,
+    "performance": {
+      "foo1": {
+        "hashrate": 1000,
+        "sharesPerSecond": 0.0008333333333333334,
+        "created": "2017-12-29T13:07:23.845444"
       }
-    ]
+    }
   },
   "success": true,
   "responseMessageType": 0,
