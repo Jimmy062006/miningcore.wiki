@@ -111,7 +111,9 @@ Example Response:
 <a id="api-pool-miner-stats"></a>
 ### /api/pool/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats
 
-Provides current stats about a miner on a specific pool. <code>performance</code> is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
+Provides current stats about a miner on a specific pool.
+
+<code>performance</code> is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
 
 Example Response:
 
