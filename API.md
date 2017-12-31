@@ -124,9 +124,14 @@ Example Response:
     "lastPayment": null,
     "lastPaymentLink": null,
     "performance": {
-      "foo1": {
+      "worker1": {
         "hashrate": 1000,
         "sharesPerSecond": 0.0008333333333333334,
+        "created": "2017-12-29T13:07:23.845444"
+      },
+      "worker2": {
+        "hashrate": 2000,
+        "sharesPerSecond": 0.00166,
         "created": "2017-12-29T13:07:23.845444"
       }
     }
