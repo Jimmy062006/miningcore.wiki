@@ -3,10 +3,10 @@ MiningCore exposes a simple REST API at http://localhost:4000. The primary purpo
 
 ## Table of Contents
 * [/api/pools](#api-pools)
-* [/api/pool/&lt;poolid&gt;/stats/hourly](#api-pool-stats)
-* [/api/pool/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats](#api-pool-miner-stats)
-* [/api/pool/&lt;poolid&gt;/blocks](#api-pool-blocks)
-* [/api/pool/&lt;poolid&gt;/payments](#api-pool-payments)
+* [/api/pools/&lt;poolid&gt;/stats/hourly](#api-pools-stats)
+* [/api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats](#api-pools-miner-stats)
+* [/api/pools/&lt;poolid&gt;/blocks](#api-pools-blocks)
+* [/api/pools/&lt;poolid&gt;/payments](#api-pools-payments)
 
 
 <a id="api-pools"></a>
@@ -76,8 +76,8 @@ Example Response:
 }
 ```
 
-<a id="api-pool-stats"></a>
-### /api/pool/&lt;poolid&gt;/stats/hourly
+<a id="api-pools-stats"></a>
+### /api/pools/&lt;poolid&gt;/stats/hourly
 
 Returns pool stats for the last 24 hours (<code>stats</code> array contains 24 entries)
 
@@ -108,8 +108,8 @@ Example Response:
 }
 ```
 
-<a id="api-pool-miner-stats"></a>
-### /api/pool/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats
+<a id="api-pools-miner-stats"></a>
+### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats
 
 Provides current stats about a miner on a specific pool.
 
@@ -146,12 +146,12 @@ Example Response:
 }
 ```
 
-<a id="api-pool-blocks"></a>
-### /api/pool/&lt;poolid&gt;/blocks
+<a id="api-pools-blocks"></a>
+### /api/pools/&lt;poolid&gt;/blocks
 
 Returns information about blocks mined by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters
 
-http://localhost:4000/api/pool/xmr1/blocks?page=2&pageSize=3
+http://localhost:4000/api/pools/xmr1/blocks?page=2&pageSize=3
 
 Example Response:
 
@@ -190,12 +190,12 @@ Example Response:
 ]
 ```
 
-<a id="api-pool-payments"></a>
-### /api/pool/&lt;poolid&gt;/payments
+<a id="api-pools-payments"></a>
+### /api/pools/&lt;poolid&gt;/payments
 
 Returns information about payments issued by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
 
-http://localhost:4000/api/pool/xmr1/payments?page=2&pageSize=3
+http://localhost:4000/api/pools/xmr1/payments?page=2&pageSize=3
 
 Example Response:
 
