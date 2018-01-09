@@ -3,10 +3,13 @@ MiningCore exposes a simple REST API at http://localhost:4000. The primary purpo
 
 ## Table of Contents
 * [/api/pools](#api-pools)
-* [/api/pools/&lt;poolid&gt;/stats/hourly](#api-pools-stats)
-* [/api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats](#api-pools-miner-stats)
 * [/api/pools/&lt;poolid&gt;/blocks](#api-pools-blocks)
 * [/api/pools/&lt;poolid&gt;/payments](#api-pools-payments)
+* [/api/pools/&lt;poolid&gt;/miners](#api-pools-miners)
+* [/api/pools/&lt;poolid&gt;/performance](#api-pools-stats)
+* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;](#api-pools-miner-stats)
+* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/payments](#api-pools-miner-payments)
+* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance](#api-pools-miner-performance)
 
 
 <a id="api-pools"></a>
@@ -77,9 +80,9 @@ Example Response:
 ```
 
 <a id="api-pools-stats"></a>
-### /api/pools/&lt;poolid&gt;/stats/hourly
+### /api/pools/&lt;poolid&gt;/performance
 
-Returns pool stats for the last 24 hours (<code>stats</code> array contains 24 entries)
+Returns pool performance stats for the last 24 hours
 
 Example Response:
 
@@ -106,45 +109,12 @@ Example Response:
     }
   ]
 }
+
 ```
+<a id="api-pools-miners"></a>
+### /api/pools/&lt;poolid&gt;/miners
 
-<a id="api-pools-miner-stats"></a>
-### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/stats
-
-Provides current stats about a miner on a specific pool.
-
-<code>performance.workers</code> is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
-
-Example Response:
-
-```javascript
-{
-  "result": {
-    "pendingShares": 16000,
-    "pendingBalance": 1.23,
-    "totalPaid": 0,
-    "lastPayment": null,
-    "lastPaymentLink": null,
-    "performance": {
-      "created": "2017-12-29T13:07:23.845444",
-      "workers": {
-        "worker1": {
-          "hashrate": 1000,
-          "sharesPerSecond": 0.0008333333333333334
-        },
-        "worker2": {
-          "hashrate": 2000,
-          "sharesPerSecond": 0.001666666
-        }
-      }
-    }
-  },
-  "success": true,
-  "responseMessageType": 0,
-  "responseMessageId": null,
-  "responseMessageArgs": null
-}
-```
+Returns a pool's top miners by hashrate for the last 24 hours
 
 <a id="api-pools-blocks"></a>
 ### /api/pools/&lt;poolid&gt;/blocks
@@ -212,3 +182,53 @@ Example Response:
   }
 ]
 ```
+
+<a id="api-pools-miner-stats"></a>
+### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;
+
+Provides current stats about a miner on a specific pool.
+
+<code>performance.workers</code> is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
+
+Example Response:
+
+```javascript
+{
+  "result": {
+    "pendingShares": 16000,
+    "pendingBalance": 1.23,
+    "totalPaid": 0,
+    "lastPayment": null,
+    "lastPaymentLink": null,
+    "performance": {
+      "created": "2017-12-29T13:07:23.845444",
+      "workers": {
+        "worker1": {
+          "hashrate": 1000,
+          "sharesPerSecond": 0.0008333333333333334
+        },
+        "worker2": {
+          "hashrate": 2000,
+          "sharesPerSecond": 0.001666666
+        }
+      }
+    }
+  },
+  "success": true,
+  "responseMessageType": 0,
+  "responseMessageId": null,
+  "responseMessageArgs": null
+}
+```
+
+<a id="api-pools-miner-payments"></a>
+### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/payments
+
+Returns information about payments issued by the pool to specified miner. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
+
+
+<a id="api-pools-miner-performance"></a>
+### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/performance
+
+Returns miner performance stats for the last 24 hours. The information is broken down into a dictionary entry for each worker.
+
