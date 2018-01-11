@@ -6,10 +6,10 @@ MiningCore exposes a simple REST API at http://localhost:4000. The primary purpo
 * [/api/pools/&lt;poolid&gt;/blocks](#api-pools-blocks)
 * [/api/pools/&lt;poolid&gt;/payments](#api-pools-payments)
 * [/api/pools/&lt;poolid&gt;/miners](#api-pools-miners)
-* [/api/pools/&lt;poolid&gt;/performance](#api-pools-stats)
-* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;](#api-pools-miner-stats)
-* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/payments](#api-pools-miner-payments)
-* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance](#api-pools-miner-performance)
+* [/api/pools/&lt;poolid&gt;/performance](#api-pools-performance)
+* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;](#api-pools-miners-summary)
+* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/payments](#api-pools-miners-payments)
+* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance](#api-pools-miners-performance)
 
 
 <a id="api-pools"></a>
@@ -79,7 +79,7 @@ Example Response:
 }
 ```
 
-<a id="api-pools-stats"></a>
+<a id="api-pools-performance"></a>
 ### /api/pools/&lt;poolid&gt;/performance
 
 Returns pool performance stats for the last 24 hours
@@ -183,8 +183,8 @@ Example Response:
 ]
 ```
 
-<a id="api-pools-miner-stats"></a>
-### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;
+<a id="api-pools-miners-summary"></a>
+### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;
 
 Provides current stats about a miner on a specific pool.
 
@@ -221,14 +221,14 @@ Example Response:
 }
 ```
 
-<a id="api-pools-miner-payments"></a>
-### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/payments
+<a id="api-pools-miners-payments"></a>
+### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/payments
 
 Returns information about payments issued by the pool to specified miner. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
 
 
-<a id="api-pools-miner-performance"></a>
-### /api/pools/&lt;poolid&gt;/miner/&lt;miner-wallet-address&gt;/performance
+<a id="api-pools-miners-performance"></a>
+### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance
 
 Returns miner performance stats for the last 24 hours. The information is broken down into a dictionary entry for each worker.
 
