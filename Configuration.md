@@ -84,13 +84,13 @@ Example configuration:
       }
     ],
     // How often to poll RPC daemons for new blocks, in milliseconds
-    "blockRefreshInterval": 1000,
+    "blockRefreshInterval": 400,
     // Some miner apps will consider the pool dead/offline if it
     // doesn't receive anything new jobs for around a minute, so
     // every time we broadcast jobs, set a timeout to rebroadcast
     // in this many seconds unless we find a new job. Set to zero
     // or remove to disable this.
-    "jobRebroadcastTimeout": 55,
+    "jobRebroadcastTimeout": 10,
     // Some attackers will create thousands of workers that use up
     // all available socket connections, usually the workers are
     // zombies and don't submit shares after connecting.
