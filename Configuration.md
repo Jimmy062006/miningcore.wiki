@@ -147,9 +147,16 @@ Example configuration:
         "password": "pass",
         // Enable streaming Block Notifications via ZeroMQ messaging from Bitcoin Family daemons.
         // Using this is highly recommended. The value of this option is a string that should 
-        // match the value of the -zmqpubhashblock parameter passed to the coin daemon. 
+        // match the value of the <code>-zmqpubhashblock</code> parameter passed to the coin daemon. 
         // If you enable this, you should lower blockRefreshInterval to 1000 or 0 to disable polling entirely.
-        "zmqBlockNotifySocket": "tcp://127.0.0.1:15101"
+        "zmqBlockNotifySocket": "tcp://127.0.0.1:15101",
+
+        // Enable streaming Block Notifications via WebSocket messaging from Ethereum family Parity daemons.
+        // Using this is highly recommended. The value of this option is a string that should 
+        // match the value of the <code>--ws-port</code> parameter passed to the parity coin daemon. When using --ws-port,
+        // you should also specify <code>--ws-interface all</code> and <code>--jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc"</code>
+        // If you enable this, you should lower blockRefreshInterval to 1000 or 0 to disable polling entirely.
+        "portWs": 18545,
       }
     ],
     // Generate payouts for recorded shares
