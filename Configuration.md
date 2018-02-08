@@ -169,6 +169,14 @@ Example configuration:
         "factor": 2.0
       }
     }
+  },
+  {
+    "id": "eth1",
+    "enabled": true,
+    "coin": {
+      "type": "ETH"
+    },
+    ...
   }]
 }
 ```
