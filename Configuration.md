@@ -15,7 +15,7 @@ Example configuration:
     "perPoolLogFile": false
   },
   "banning": {
-    "manager": "integrated" // "integrated" or "iptables" (linux only)
+    "manager": "integrated" // "integrated" or "iptables" (linux only - not yet implemented)
     "banOnJunkReceive": true,
     "banOnInvalidShares": false
   },
@@ -144,7 +144,9 @@ Example configuration:
         "host": "127.0.0.1",
         "port": 15001,
         "user": "user",
-        "password": "pass"
+        "password": "pass",
+        // Enable streaming Block Notifications via ZeroMQ messaging from Bitcoin Family daemons. Using this is highly recommended. The value of this option is a string that should match the value of the -zmqpubhashblock parameter passed to the coin daemon. If you enable this, you should lower blockRefreshInterval to 1000 or 0 to disable polling entirely.
+        "zmqBlockNotifySocket": "tcp://127.0.0.1:15101"
       }
     ],
     // Generate payouts for recorded shares
