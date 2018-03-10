@@ -82,7 +82,7 @@ Example Response:
 <a id="api-pools-performance"></a>
 ### /api/pools/&lt;poolid&gt;/performance
 
-Returns pool performance stats for the last 24 hours
+Returns pool performance stats for the last 24 hours.
 
 Example Response:
 
@@ -114,12 +114,12 @@ Example Response:
 <a id="api-pools-miners"></a>
 ### /api/pools/&lt;poolid&gt;/miners
 
-Returns a pool's top miners by hashrate for the last 24 hours
+Returns a pool's top miners by hashrate for the last 24 hours.
 
 <a id="api-pools-blocks"></a>
 ### /api/pools/&lt;poolid&gt;/blocks
 
-Returns information about blocks mined by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters
+Returns information about blocks mined by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
 
 http://localhost:4000/api/pools/xmr1/blocks?page=2&pageSize=3
 
@@ -231,4 +231,3 @@ Returns information about payments issued by the pool to specified miner. Result
 ### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance
 
 Returns miner performance stats for the last 24 hours. The information is broken down into a dictionary entry for each worker.
-
