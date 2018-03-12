@@ -15,10 +15,14 @@ Example configuration:
 
     "enableConsoleColors": true,
 
+    // Log file name (full log)
     "logFile": "",
 
+    // Folder to store log file(s)
     "logBaseDirectory": "",
 
+    // If enabled, separate log file will be stored for each pool as <pool id>.log
+    // in the above specific folder.
     "perPoolLogFile": false
   },
 
