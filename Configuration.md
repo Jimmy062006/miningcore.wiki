@@ -6,13 +6,9 @@ Example configuration:
 
 ```javascript
 {
-
   "logging": {
-
     "level": "info",
-
     "enableConsoleLog": true,
-
     "enableConsoleColors": true,
 
     // Log file name (full log)
@@ -27,67 +23,44 @@ Example configuration:
   },
 
   "banning": {
-
     // "integrated" or "iptables" (linux only - not yet implemented)
     "manager": "integrated",
-
     "banOnJunkReceive": true,
-
     "banOnInvalidShares": false
   },
 
   "notifications": {
     "enabled": true,
-
     "email": {
-
       "host": "smtp.example.com",
-
       "port": 587,
-
       "user": "user",
-
       "password": "password",
-
       "fromAddress": "info@yourpool.org",
-
       "fromName": "pool support"
     },
 
     "admin": {
-
       "enabled": false,
-
       "emailAddress": "user@example.com",
-
       "notifyBlockFound": true
     }
   },
 
   // Where to persist shares and blocks to
   "persistence": {
-
     // Persist to postgresql database
     "postgres": {
-
       "host": "127.0.0.1",
-
       "port": 5432,
-
       "user": "miningcore",
-
       "password": "yourpassword",
-
       "database": "miningcore"
     }
   },
 
-  // Donate a tiny percentage of the rewards to the ongoing development of Miningcore
-  "devDonation": 0.1,
-
   // Generate payouts for recorded shares and blocks
   "paymentProcessing": {
-
     "enabled": true,
 
     // How often to process payouts, in milliseconds
@@ -100,7 +73,6 @@ Example configuration:
 
   // API Settings
   "api": {
-
     "enabled": true,
 
     // Binding address (Default: 127.0.0.1)
@@ -113,14 +85,11 @@ Example configuration:
   "pools": [{
 
     // DON'T change the id after a production pool has begun collecting shares!
-    "id": "dash1",
-
-    "enabled": true,
-
-    "coin": {
-
-      "type": "DASH"
-    },
+  "id": "dash1",
+     "enabled": true,
+     "coin": {
+       "type": "DASH"
+     },
 
     // Address to where block rewards are given (pool wallet)
     "address": "yiZodEgQLbYDrWzgBXmfUUHeBVXBNr8rwR",
@@ -132,12 +101,8 @@ Example configuration:
     // "op"
     "rewardRecipients": [
       {
-
-        "type": "op",
-
         // Pool wallet
         "address": "yiZodEgQLbYDrWzgBXmfUUHeBVXBNr8rwR",
-
         "percentage": 1.5
       }
     ],
@@ -177,10 +142,8 @@ Example configuration:
     // difficulty settings. 'varDiff' is optional and will only be used for the ports
     // you configure it for.
     "ports": {
-
       // Binding port for your miners to connect to
       "3052": {
-
         // Binding address (Default: 127.0.0.1)
         "listenAddress": "0.0.0.0",
 
@@ -223,13 +186,9 @@ Example configuration:
     // visit: https:// en.bitcoin.it/wiki/Data_directory and
     // https:// en.bitcoin.it/wiki/Running_bitcoind
     "daemons": [{
-
         "host": "127.0.0.1",
-
         "port": 15001,
-
         "user": "user",
-
         "password": "pass",
 
         // Enable streaming Block Notifications via ZeroMQ messaging from Bitcoin
@@ -253,16 +212,12 @@ Example configuration:
 
     // Generate payouts for recorded shares
     "paymentProcessing": {
-
       "enabled": true,
 
       // Minimum payment in pool-base-currency (ie. Bitcoin, NOT Satoshis)
       "minimumPayment": 0.01,
-
       "payoutScheme": "PPLNS",
-
       "payoutSchemeConfig": {
-
         "factor": 2.0
       }
     }
