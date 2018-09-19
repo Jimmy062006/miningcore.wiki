@@ -150,6 +150,10 @@ Example configuration:
         // Pool difficulty
         "difficulty": 0.02,
 
+        // TLS/SSL configuration
+        "tls": false,
+        "tlsPfxFile": "/var/lib/certs/mycert.pfx",
+
         // Variable difficulty is a feature that will automatically adjust difficulty
         // for individual miners based on their hash rate in order to lower
         // networking overhead
