@@ -87,9 +87,7 @@ Example configuration:
     // DON'T change the id after a production pool has begun collecting shares!
   "id": "dash1",
      "enabled": true,
-     "coin": {
-       "type": "DASH"
-     },
+     "coin": "dash",
 
     // Address to where block rewards are given (pool wallet)
     "address": "yiZodEgQLbYDrWzgBXmfUUHeBVXBNr8rwR",
