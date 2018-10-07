@@ -1,6 +1,6 @@
 Miningcore is configured using a single JSON configuration file which may be used to initialize a cluster of multiple pool each supporting a different crypto-currency.
 
-**Note:** Please refer to [this file](https://github.com/coinfoundry/miningcore/blob/master/src/Miningcore/coins.json) for a list of supported coins and [this file](https://github.com/coinfoundry/miningcore/blob/master/src/Miningcore/Configuration/ClusterConfig.cs#L27)) for other configuration options.
+**Note:** Please refer to [this file](https://github.com/coinfoundry/miningcore/blob/master/src/Miningcore/coins.json) for a list of supported coins and [this file](https://github.com/coinfoundry/miningcore/blob/master/src/Miningcore/Configuration/ClusterConfig.cs#L27) for other configuration options.
 
 Example configuration:
 
