@@ -11,8 +11,11 @@ Example configuration:
     "enableConsoleLog": true,
     "enableConsoleColors": true,
 
-    // Log file name (full log)
-    "logFile": "",
+    // Log file name (full log) - can be null in which case log events are written to console (stdout)
+    "logFile": "core.log",
+
+    // Log file name for API-requests - can be null in which case log events are written to either main logFile or console (stdout)
+    "apiLogFile": "api.log",
 
     // Folder to store log file(s)
     "logBaseDirectory": "",
