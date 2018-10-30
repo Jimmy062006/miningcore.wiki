@@ -18,7 +18,7 @@ Example configuration:
     "apiLogFile": "api.log",
 
     // Folder to store log file(s)
-    "logBaseDirectory": "",
+    "logBaseDirectory": "/path/to/logs",     // or c:\path\to\logs on Windows
 
     // If enabled, separate log file will be stored for each pool as <pool id>.log
     // in the above specific folder.
