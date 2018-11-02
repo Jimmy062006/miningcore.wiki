@@ -62,7 +62,7 @@
         // Binding address (Default: 127.0.0.1)
         "listenAddress": "127.0.0.1",
         // Binding port (Default: 4000)
-        "port": 4000
+        "port": 4000,
         // IP address whitelist for requests to Prometheus Metrics (default 127.0.0.1)
         "metricsIpWhitelist": [],
         // Limit rate of requests to API on a per-IP basis
