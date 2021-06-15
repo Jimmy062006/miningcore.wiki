@@ -8,8 +8,8 @@ Just a reminder: use **STRONG** password.
 * [Litecoin (LTC)](#litecoin)
 * [Zcash (ZEC)](#zcash)
 * [Monero (XMR)](#monero)
-* [Ethereum (ETH)](#ethereum)
-* [Ethereum Classic (ETC)](#ethereum-classic)
+* [Ethereum (ETH)](#ethereum)   [!] Deprecated in release 51
+* [Ethereum Classic (ETC)](#ethereum-classic)   [!] Deprecated in release 51
 * [Expanse (EXP)](#expanse)
 * [Dash (DASH)](#dash)
 
@@ -38,6 +38,7 @@ $ monero-wallet-rpc --daemon-address 127.0.0.1:18081 --wallet-file=<wallet-file-
 
 <a id="ethereum"></a>
 ### Ethereum
+[!] Deprecated in release 51
 
 ```console
 $ parity --chain mainnet --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8545 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8546 --ws-interface all
@@ -46,6 +47,7 @@ If you want to run more than one `parity` instance not in a container (e.g. Dock
 
 <a id="ethereum-classic"></a>
 ### Ethereum Classic
+[!] Deprecated in release 51
 
 ```console
 $ parity --chain classic --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8645 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8646 --ws-interface all
