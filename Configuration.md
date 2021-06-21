@@ -1,3 +1,5 @@
+Examples are available at [here](https://github.com/coinfoundry/miningcore/tree/master/examples).
+
 ```jsonc
 {
     "logging": {
