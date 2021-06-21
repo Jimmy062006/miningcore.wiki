@@ -1,15 +1,15 @@
-MiningCore exposes a simple REST API at http://localhost:4000. The primary purpose of the API is to power custom web-frontends for the pool.
+Miningcore exposes a simple REST API at `http://localhost:4000`. The primary purpose of the API is to power custom web-frontends for the pool.
 
 
-## Table of Contents
+## List of endpoints
 * [/api/pools](#api-pools)
-* [/api/pools/&lt;poolid&gt;/blocks](#api-pools-blocks)
-* [/api/pools/&lt;poolid&gt;/payments](#api-pools-payments)
-* [/api/pools/&lt;poolid&gt;/miners](#api-pools-miners)
-* [/api/pools/&lt;poolid&gt;/performance](#api-pools-performance)
-* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;](#api-pools-miners-summary)
-* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/payments](#api-pools-miners-payments)
-* [/api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance](#api-pools-miners-performance)
+* [/api/pools/&lt;pool-id&gt;/blocks](#api-pools-blocks)
+* [/api/pools/&lt;pool-id&gt;/payments](#api-pools-payments)
+* [/api/pools/&lt;pool-id&gt;/miners](#api-pools-miners)
+* [/api/pools/&lt;pool-id&gt;/performance](#api-pools-performance)
+* [/api/pools/&lt;pool-id&gt;/miners/&lt;miner-wallet-address&gt;](#api-pools-miners-summary)
+* [/api/pools/&lt;pool-id&gt;/miners/&lt;miner-wallet-address&gt;/payments](#api-pools-miners-payments)
+* [/api/pools/&lt;pool-id&gt;/miners/&lt;miner-wallet-address&gt;/performance](#api-pools-miners-performance)
 
 
 <a id="api-pools"></a>
@@ -19,7 +19,7 @@ Returns configuration data and current stats for all configured pools.
 
 Example Response:
 
-```javascript
+```jsonc
 {
   "pools": [{
       "id": "xmr1",
@@ -79,14 +79,15 @@ Example Response:
 }
 ```
 
+
 <a id="api-pools-performance"></a>
-### /api/pools/&lt;poolid&gt;/performance
+### /api/pools/&lt;pool-id&gt;/performance
 
 Returns pool performance stats for the last 24 hours.
 
 Example Response:
 
-```javascript
+```jsonc
 {
   "stats": [
     {
@@ -99,9 +100,7 @@ Example Response:
       "connectedMiners": 15,
       "created": "2017-09-16T11:00:00"
     },
-
-    ...
-
+    // ...
     {
       "poolHashRate": 23.0,
       "connectedMiners": 13,
@@ -109,23 +108,24 @@ Example Response:
     }
   ]
 }
-
 ```
+
+
 <a id="api-pools-miners"></a>
-### /api/pools/&lt;poolid&gt;/miners
+### /api/pools/&lt;pool-id&gt;/miners
 
 Returns a pool's top miners by hashrate for the last 24 hours.
 
 <a id="api-pools-blocks"></a>
-### /api/pools/&lt;poolid&gt;/blocks
+### /api/pools/&lt;pool-id&gt;/blocks
 
-Returns information about blocks mined by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
+Returns information about blocks mined by the pool. Results can be paged by using the `page` and `pageSize` query parameters. Note: `transactionConfirmationData` is usually the blockchain transaction id.
 
-http://localhost:4000/api/pools/xmr1/blocks?page=2&pageSize=3
+`http://localhost:4000/api/pools/xmr1/blocks?page=2&pageSize=3`
 
 Example Response:
 
-```javascript
+```jsonc
 [
   {
     "blockHeight": 197,
@@ -160,16 +160,17 @@ Example Response:
 ]
 ```
 
+
 <a id="api-pools-payments"></a>
-### /api/pools/&lt;poolid&gt;/payments
+### /api/pools/&lt;pool-id&gt;/payments
 
-Returns information about payments issued by the pool. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
+Returns information about payments issued by the pool. Results can be paged by using the `page` and `pageSize` query parameters. Note: `transactionConfirmationData` is usually the blockchain transaction id.
 
-http://localhost:4000/api/pools/xmr1/payments?page=2&pageSize=3
+`http://localhost:4000/api/pools/xmr1/payments?page=2&pageSize=3`
 
 Example Response:
 
-```javascript
+```jsonc
 [
   {
     "coin": "XMR",
@@ -183,16 +184,17 @@ Example Response:
 ]
 ```
 
+
 <a id="api-pools-miners-summary"></a>
-### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;
+### /api/pools/&lt;pool-id&gt;/miners/&lt;miner-wallet-address&gt;
 
 Provides current stats about a miner on a specific pool.
 
-<code>performance.workers</code> is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
+`performance.workers` is a dictionary where key is a worker name or an empty string for the default worker, and value is an object containing performance metrics for that worker. To compute the combined performance for a miner you need to accumulate the values of all workers in the dictionary.
 
 Example Response:
 
-```javascript
+```jsonc
 {
   "result": {
     "pendingShares": 16000,
@@ -221,13 +223,14 @@ Example Response:
 }
 ```
 
-<a id="api-pools-miners-payments"></a>
-### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/payments
 
-Returns information about payments issued by the pool to specified miner. Results can be paged by using the <code>page</code> and <code>pageSize</code> query parameters. Note: transactionConfirmationData is usually the blockchain transaction id.
+<a id="api-pools-miners-payments"></a>
+### /api/pools/&lt;pool-id&gt;/miners/&lt;miner-wallet-address&gt;/payments
+
+Returns information about payments issued by the pool to specified miner. Results can be paged by using the `page` and `pageSize` query parameters. Note: `transactionConfirmationData` is usually the blockchain transaction id.
 
 
 <a id="api-pools-miners-performance"></a>
-### /api/pools/&lt;poolid&gt;/miners/&lt;miner-wallet-address&gt;/performance
+### /api/pools/&lt;pool-id&gt;/miners/&lt;miner-wallet-address&gt;/performance
 
 Returns miner performance stats for the last 24 hours. The information is broken down into a dictionary entry for each worker.
