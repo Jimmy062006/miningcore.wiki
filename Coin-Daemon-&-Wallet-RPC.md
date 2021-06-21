@@ -39,27 +39,29 @@ $ monero-wallet-rpc --daemon-address 127.0.0.1:18081 --wallet-file=<wallet-file-
 <a id="ethereum"></a>
 ### Ethereum
 
-#### [!] deprecated since release 51
+#### [!] prior to release 51
 
 ```console
 $ parity --chain mainnet --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8545 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8546 --ws-interface all
 ```
 If you want to run more than one `parity` instance not in a container (e.g. Docker), replace `--no-ipc` for `--ipc-path "/data/ethd1.ipc"` in above command.
 
+#### [!] since release 54
+
+```console
+$ geth --cache 1024 --mine --http --http.port 8545 --unlock <your-wallet-address> --password <password-file-path> --allow-insecure-unlock
+```
+
+
 <a id="ethereum-classic"></a>
 ### Ethereum Classic
 
-#### [!] prior to release 51
+#### [!] deprecated since release 51
 
 ```console
 $ parity --chain classic --base-path <data-folder-path> --mode active --no-ui --no-dapps --no-ipc --jsonrpc-interface "0.0.0.0" --jsonrpc-threads 4 --jsonrpc-port 8645 --no-discovery --jsonrpc-apis "eth,net,web3,personal,parity,parity_pubsub,rpc" --author <your-wallet-address> --cache-size 512 --logging info --ws-port 8646 --ws-interface all
 ```
 If you want to run more than one `parity` instance not in a container (e.g. Docker), replace `--no-ipc` for `--ipc-path "/data/etcd1.ipc"` in above command.
-
-#### [!] since release 54
-```console
-$ geth --cache 1024 --mine --http --http.port 8545 --unlock <your-wallet-address> --password <password-file-path> --allow-insecure-unlock
-```
 
 
 <a id="expanse"></a>
