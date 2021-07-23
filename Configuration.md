@@ -83,7 +83,7 @@ Examples are available at [here](https://github.com/coinfoundry/miningcore/tree/
         }
     },
     "pools": [
-        // Repeat this `{}` for multiple coins
+        // Repeat the following section for multiple coins
         {
             // DON'T change the id after a production pool has begun collecting shares!
             "id": "dash1",
@@ -202,6 +202,7 @@ Examples are available at [here](https://github.com/coinfoundry/miningcore/tree/
                 }
             }
         }
+        // This section ends here. Add `,` after `}` if this is not the last coin section
     ]
 }
 ```
