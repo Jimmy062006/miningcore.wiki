@@ -18,7 +18,7 @@ Examples are available at [here](https://github.com/coinfoundry/miningcore/tree/
     },
     "banning": {
         // "integrated" or "iptables" (linux only - not yet implemented)
-        "manager": "integrated",
+        "manager": "Integrated",
         "banOnJunkReceive": true,
         "banOnInvalidShares": false
     },
