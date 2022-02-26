@@ -1,4 +1,4 @@
-Examples are available at [here](https://github.com/coinfoundry/miningcore/tree/master/examples).
+Examples are available at [here](https://github.com/Jimmy062006/miningcore/tree/master/examples).
 
 ```jsonc
 {
